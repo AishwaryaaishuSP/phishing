@@ -1,0 +1,147 @@
+body{
+
+    background:linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b
+    );
+
+    font-family:Arial;
+
+    color:white;
+
+    margin:0;
+
+    padding:0;
+}
+
+.container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+}
+
+.card{
+
+    background:#111827;
+
+    width:70%;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+h1{
+
+    text-align:center;
+
+    color:#38bdf8;
+
+    font-size:40px;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    margin-bottom:30px;
+}
+
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#1e293b;
+
+    color:white;
+
+    font-size:16px;
+}
+
+button{
+
+    margin-top:20px;
+
+    background:#38bdf8;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 25px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    background:#0ea5e9;
+}
+
+.result{
+
+    margin-top:30px;
+
+    background:#1e293b;
+
+    padding:25px;
+
+    border-radius:15px;
+}
+
+.result h2{
+
+    color:#22c55e;
+}
+
+ul{
+
+    padding-left:20px;
+}
+
+.buttons{
+
+    margin-top:20px;
+
+    display:flex;
+
+    gap:20px;
+}
+
+.buttons a,
+.buttons button{
+
+    text-decoration:none;
+
+    background:#22c55e;
+
+    color:white;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    border:none;
+}

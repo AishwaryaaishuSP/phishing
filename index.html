@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>PhishGuard AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🛡️ PhishGuard AI</h1>
+
+        <p class="subtitle">
+
+            AI Powered Email Phishing Detector
+
+        </p>
+
+        <form method="POST">
+
+            <textarea
+            name="email"
+            rows="12"
+            placeholder="Paste suspicious email here...">
+            </textarea>
+
+            <button type="submit">
+
+                Scan Email
+
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>
+
+                {{ result.verdict }}
+
+            </h2>
+
+            <p>
+
+                Threat Score:
+                {{ result.score }}
+
+            </p>
+
+            <p>
+
+                Confidence:
+                {{ result.confidence }}%
+
+            </p>
+
+            <h3>Detected Keywords</h3>
+
+            <ul>
+
+                {% for word in result.keywords %}
+
+                <li>{{ word }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <h3>Flagged URLs</h3>
+
+            <ul>
+
+                {% for url in result.urls %}
+
+                <li>{{ url }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <div class="buttons">
+
+                <a href="/download">
+
+                    Download Report
+
+                </a>
+
+                <button onclick="shareReport()">
+
+                    Share Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function shareReport(){
+
+    if(navigator.share){
+
+        navigator.share({
+
+            title:"PhishGuard Report",
+
+            text:"Check this phishing detection report."
+
+        });
+
+    }
+}
+
+</script>
+
+</body>
+
+</html>
